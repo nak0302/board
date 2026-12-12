@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>게시판</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div>
+          <p class="eyebrow">우리 동네 게시판</p>
+          <h1>게시판</h1>
+        </div>
+        <div id="account" class="account"></div>
+      </header>
+
+      <p id="banner" class="banner" hidden></p>
+
+      <section id="auth" class="card" hidden>
+        <div class="tabs" role="tablist">
+          <button type="button" id="tab-login" class="tab is-active" role="tab" aria-selected="true">
+            로그인
+          </button>
+          <button type="button" id="tab-signup" class="tab" role="tab" aria-selected="false">
+            회원가입
+          </button>
+        </div>
+
+        <form id="login-form">
+          <label>
+            이메일
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            비밀번호
+            <input type="password" name="password" autocomplete="current-password" minlength="6" required />
+          </label>
+          <p class="form-error" data-error-for="login-form"></p>
+          <button type="submit" class="primary">로그인</button>
+        </form>
+
+        <form id="signup-form" hidden>
+          <label>
+            이메일
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            비밀번호
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+          </label>
+          <label>
+            비밀번호 확인
+            <input type="password" name="confirm" autocomplete="new-password" minlength="6" required />
+          </label>
+          <p class="hint">비밀번호는 6자 이상이어야 합니다.</p>
+          <p class="form-error" data-error-for="signup-form"></p>
+          <button type="submit" class="primary">회원가입</button>
+        </form>
+      </section>
+
+      <section id="composer" class="card" hidden>
+        <h2>글 쓰기</h2>
+        <form id="post-form">
+          <label>
+            제목
+            <input type="text" name="title" maxlength="80" required placeholder="제목을 입력하세요" />
+          </label>
+          <label>
+            내용
+            <textarea name="content" maxlength="4000" rows="6" required placeholder="내용을 입력하세요"></textarea>
+          </label>
+          <p class="form-error" data-error-for="post-form"></p>
+          <button type="submit" class="primary">올리기</button>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <div class="list-head">
+          <h2>글 목록</h2>
+          <p id="list-note" class="hint"></p>
+        </div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
